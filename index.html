@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Paint clouds and guide butterflies over your live camera view.">
+  <meta name="theme-color" content="#100e13">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Butterfly Skies</title>
+</head>
+<body>
+  <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+    <div class="welcome-content">
+      <div class="emblem" aria-hidden="true">✦</div>
+      <h1 id="welcome-title">Butterfly <em>Skies</em></h1>
+      <p>Paint clouds in the air and watch butterflies follow your trail.</p>
+      <dl class="gestures">
+        <div><dt>Point</dt><dd>Draw with just your index finger.</dd></div>
+        <div><dt>Open your palm</dt><dd>Hold up all five fingers to clear the sky.</dd></div>
+      </dl>
+      <div class="welcome-actions">
+        <button id="start-camera" type="button">Start camera</button>
+        <button id="start-draw" type="button">Draw without camera</button>
+      </div>
+      <p id="welcome-status" role="status"></p>
+      <p id="camera-help" hidden><a href="#" target="_blank" rel="noopener">Open in a new tab</a></p>
+    </div>
+  </section>
+
+  <main id="studio" hidden>
+    <div class="scene">
+      <div id="camera-view" hidden>
+        <video id="video" autoplay muted playsinline aria-label="Mirrored live camera view"></video>
+      </div>
+      <canvas id="sky" tabindex="0" aria-label="Drawing canvas" aria-describedby="instructions"></canvas>
+    </div>
+    <header>
+      <h1>Butterfly <em>Skies</em></h1>
+      <div class="actions" role="group" aria-label="Actions">
+        <button id="undo" type="button" disabled title="Undo last stroke (Ctrl/Cmd+Z)">Undo</button>
+        <button id="clear" type="button" disabled title="Clear the sky (C)">Clear</button>
+        <button id="save" type="button" title="Save a photo (S)">Save photo</button>
+        <button id="camera" type="button" aria-pressed="false">Start camera</button>
+      </div>
+    </header>
+    <footer>
+      <div class="tools">
+        <div id="swatches" class="swatches" role="group" aria-label="Cloud color"></div>
+        <label class="size-control" for="cloud-size">Cloud size
+          <input id="cloud-size" type="range" min="36" max="160" value="94">
+        </label>
+      </div>
+      <p id="instructions"></p>
+      <p id="status" role="status"></p>
+    </footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
